@@ -1,0 +1,19 @@
+[container.db]
+image = "postgres:16-alpine"
+restart = "always"
+volumes = ["pg_data:/var/lib/postgresql/data"]
+env = { POSTGRES_DB = "botdb", POSTGRES_USER = "bot", POSTGRES_PASSWORD = "botpass" }
+
+[container.redis]
+image = "redis:7-alpine"
+restart = "always"
+volumes = ["redis_data:/data"]
+command = "redis-server --appendonly yes"
+
+[container.bot]
+image = "python:3.11-slim"
+restart = "always"
+volumes = ["./bot:/app"]
+workdir = "/app"
+command = "python main.py"
+env = { DB_HOST = "db", DB_NAME = "botdb", DB_USER = "bot", DB_PASSWORD = "botpass", REDIS_HOST = "redis", REDIS_PORT = "6379", BOT_TOKEN = "your_token_here" }

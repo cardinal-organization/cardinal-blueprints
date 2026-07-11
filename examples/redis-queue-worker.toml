@@ -1,0 +1,22 @@
+[container.redis]
+image = "redis:7-alpine"
+restart = "always"
+volumes = ["redis_data:/data"]
+command = "redis-server --appendonly yes"
+
+[container.api]
+image = "node:22-alpine"
+restart = "always"
+ports = ["3000:3000"]
+volumes = ["./api:/app"]
+workdir = "/app"
+command = "node server.js"
+env = { REDIS_HOST = "redis", REDIS_PORT = "6379", PORT = "3000" }
+
+[container.worker]
+image = "python:3.11-slim"
+restart = "always"
+volumes = ["./worker:/app"]
+workdir = "/app"
+command = "python worker.py"
+env = { REDIS_HOST = "redis", REDIS_PORT = "6379" }

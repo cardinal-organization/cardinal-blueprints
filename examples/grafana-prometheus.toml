@@ -1,0 +1,13 @@
+[container.prometheus]
+image = "prom/prometheus:latest"
+restart = "always"
+ports = ["9090:9090"]
+volumes = ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prom_data:/prometheus"]
+command = "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
+
+[container.grafana]
+image = "grafana/grafana:latest"
+restart = "always"
+ports = ["3000:3000"]
+volumes = ["grafana_data:/var/lib/grafana"]
+env = { GF_SECURITY_ADMIN_USER = "admin", GF_SECURITY_ADMIN_PASSWORD = "admin123", GF_INSTALL_PLUGINS = "grafana-clock-panel" }

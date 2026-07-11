@@ -1,0 +1,17 @@
+[container.db]
+image = "mariadb:11"
+restart = "always"
+volumes = ["mariadb_data:/var/lib/mysql"]
+env = { MYSQL_ROOT_PASSWORD = "rootpass", MYSQL_DATABASE = "site", MYSQL_USER = "siteuser", MYSQL_PASSWORD = "sitepass" }
+
+[container.php]
+image = "php:8.2-fpm-alpine"
+restart = "always"
+volumes = ["./site:/var/www/html"]
+workdir = "/var/www/html"
+
+[container.nginx]
+image = "nginx:alpine"
+restart = "always"
+ports = ["8080:80"]
+volumes = ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./site:/var/www/html"]

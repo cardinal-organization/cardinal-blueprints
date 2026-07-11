@@ -1,0 +1,18 @@
+[container.traefik]
+image = "traefik:v3.1"
+restart = "always"
+ports = ["80:80", "8080:8080"]
+volumes = ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+command = "--api.insecure=true --providers.docker=true --entrypoints.web.address=:80 --log.level=INFO"
+
+[container.whoami1]
+image = "traefik/whoami:latest"
+restart = "always"
+env = { WHOAMI_NAME = "node1" }
+labels = { "traefik.enable" = "true", "traefik.http.routers.whoami1.rule" = "Host(`whoami.localhost`)" }
+
+[container.whoami2]
+image = "traefik/whoami:latest"
+restart = "always"
+env = { WHOAMI_NAME = "node2" }
+labels = { "traefik.enable" = "true", "traefik.http.routers.whoami2.rule" = "Host(`whoami.localhost`)" }

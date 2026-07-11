@@ -75,6 +75,36 @@ dck blueprint install nextcloud
 |-----------|-------|-------------|
 | [jellyfin](jellyfin.template.json) | `jellyfin/jellyfin:latest` | Free and open-source media streaming server |
 
+## Examples (multi-container stacks)
+
+> Complete multi-service stacks ready to run with `dck up -f examples/<name>.toml`.
+> Shows how containers connect and work together.
+
+| Stack | Services | Description |
+|-------|----------|-------------|
+| [wordpress-mysql](examples/wordpress-mysql.toml) | WordPress + MySQL 8 | Blog with persistent DB and content |
+| [nextcloud-postgres](examples/nextcloud-postgres.toml) | Nextcloud + PostgreSQL 16 | Cloud storage with database backend |
+| [node-postgres-app](examples/node-postgres-app.toml) | Node.js + PostgreSQL 16 | Web app with database |
+| [python-bot-postgres](examples/python-bot-postgres.toml) | Python bot + PostgreSQL + Redis | Telegram/discord bot with DB and cache |
+| [nginx-node-reverse-proxy](examples/nginx-node-reverse-proxy.toml) | Node.js + Nginx | App behind reverse proxy |
+| [grafana-prometheus](examples/grafana-prometheus.toml) | Grafana + Prometheus | Monitoring and observability |
+| [lemp-stack](examples/lemp-stack.toml) | Nginx + PHP 8.2 + MariaDB | Classic LEMP web stack |
+| [redis-queue-worker](examples/redis-queue-worker.toml) | Redis + API + Worker | Queue-based async processing |
+| [traefik-whoami](examples/traefik-whoami.toml) | Traefik + 2 whoami services | Reverse proxy with label-based routing |
+| [minecraft-backup](examples/minecraft-backup.toml) | Minecraft + Backup | Game server with periodic backups |
+| [full-reference](examples/full-reference.toml) | All options | Every field documented in one file |
+
+```bash
+# Run any stack
+dck up -f examples/wordpress-mysql.toml
+
+# Start specific service only
+dck up -f examples/wordpress-mysql.toml db
+
+# Stop and remove all
+dck down -f examples/wordpress-mysql.toml -a
+```
+
 ## Adding a Blueprint
 
 1. Create a `.template.json` file following the schema below

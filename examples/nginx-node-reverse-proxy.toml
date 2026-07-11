@@ -1,0 +1,14 @@
+[container.app]
+image = "node:22-alpine"
+restart = "always"
+volumes = ["./app:/app"]
+workdir = "/app"
+command = "node server.js"
+env = { PORT = "3000", NODE_ENV = "production" }
+
+[container.nginx]
+image = "nginx:alpine"
+restart = "always"
+ports = ["80:80", "443:443"]
+volumes = ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./ssl:/etc/nginx/ssl:ro"]
+env = { NGINX_HOST = "example.com" }

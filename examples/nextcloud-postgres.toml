@@ -1,0 +1,12 @@
+[container.db]
+image = "postgres:16"
+restart = "always"
+volumes = ["pg_data:/var/lib/postgresql/data"]
+env = { POSTGRES_DB = "nextcloud", POSTGRES_USER = "nextcloud", POSTGRES_PASSWORD = "ncpass" }
+
+[container.nextcloud]
+image = "nextcloud:latest"
+restart = "always"
+ports = ["8080:80"]
+volumes = ["nc_data:/var/www/html"]
+env = { POSTGRES_HOST = "db", POSTGRES_DB = "nextcloud", POSTGRES_USER = "nextcloud", POSTGRES_PASSWORD = "ncpass", NEXTCLOUD_ADMIN_USER = "admin", NEXTCLOUD_ADMIN_PASSWORD = "admin123", TRUSTED_PROXIES = "192.168.1.0/24" }
