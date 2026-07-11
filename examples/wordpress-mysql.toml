@@ -10,4 +10,5 @@ image = "wordpress:latest"
 restart = "always"
 ports = ["8080:80"]
 volumes = ["wp_data:/var/www/html"]
+depends_on = { db = "service_started" }
 env = { WORDPRESS_DB_HOST = "db:3306", WORDPRESS_DB_USER = "wpuser", WORDPRESS_DB_PASSWORD = "wppass", WORDPRESS_DB_NAME = "wordpress", WORDPRESS_TABLE_PREFIX = "wp_" }

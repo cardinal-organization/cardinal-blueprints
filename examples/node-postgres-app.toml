@@ -12,4 +12,5 @@ ports = ["3000:3000"]
 volumes = ["./app:/app"]
 workdir = "/app"
 command = "npm start"
+depends_on = { db = "service_healthy" }
 env = { DB_HOST = "db", DB_PORT = "5432", DB_NAME = "myapp", DB_USER = "appuser", DB_PASSWORD = "apppass", NODE_ENV = "production" }

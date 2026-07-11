@@ -9,9 +9,11 @@ image = "php:8.2-fpm-alpine"
 restart = "always"
 volumes = ["./site:/var/www/html"]
 workdir = "/var/www/html"
+depends_on = { db = "service_started" }
 
 [container.nginx]
 image = "nginx:alpine"
 restart = "always"
 ports = ["8080:80"]
 volumes = ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./site:/var/www/html"]
+depends_on = { php = "service_started" }

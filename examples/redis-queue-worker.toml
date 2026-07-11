@@ -11,6 +11,7 @@ ports = ["3000:3000"]
 volumes = ["./api:/app"]
 workdir = "/app"
 command = "node server.js"
+depends_on = { redis = "service_started" }
 env = { REDIS_HOST = "redis", REDIS_PORT = "6379", PORT = "3000" }
 
 [container.worker]
@@ -19,4 +20,5 @@ restart = "always"
 volumes = ["./worker:/app"]
 workdir = "/app"
 command = "python worker.py"
+depends_on = { redis = "service_started" }
 env = { REDIS_HOST = "redis", REDIS_PORT = "6379" }

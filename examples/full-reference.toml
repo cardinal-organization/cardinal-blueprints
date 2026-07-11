@@ -3,12 +3,13 @@
 #  Use: dck up -f full-reference.toml
 # ─────────────────────────────────────────────
 
-# ── 1. Database + App ────────────────────────
+# ── 1. Database + App (with depends_on) ──────
 [container.db]
 image = "postgres:16-alpine"
 restart = "always"
 volumes = ["pg_data:/var/lib/postgresql/data"]
 env = { POSTGRES_DB = "myapp", POSTGRES_USER = "myuser", POSTGRES_PASSWORD = "mypass" }
+healthcheck = { cmd = "pg_isready -U myuser", interval = 10, retries = 5, timeout = 5 }
 
 [container.api]
 image = "node:22-alpine"
@@ -32,6 +33,7 @@ labels = { environment = "production", project = "myapp" }
 sysctls = { "net.core.somaxconn" = "1024" }
 ulimits = { nofile = "1024:2048", nproc = "256:512" }
 healthcheck = { cmd = "wget -qO- http://localhost:3000/health", interval = 30, retries = 3, timeout = 10 }
+depends_on = { db = "service_healthy" }
 env = { DB_HOST = "db", DB_PORT = "5432", NODE_ENV = "production" }
 
 # ── 2. Redis (cache) ────────────────────────
@@ -58,6 +60,7 @@ command = "npx prisma migrate deploy"
 restart = "no"
 volumes = ["./app:/app"]
 workdir = "/app"
+depends_on = { db = "service_started" }
 env = { DATABASE_URL = "postgresql://myuser:mypass@db:5432/myapp" }
 
 # ── 5. Minecraft server ─────────────────────

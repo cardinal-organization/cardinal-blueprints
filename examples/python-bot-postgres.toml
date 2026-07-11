@@ -16,4 +16,5 @@ restart = "always"
 volumes = ["./bot:/app"]
 workdir = "/app"
 command = "python main.py"
+depends_on = { db = "service_started", redis = "service_started" }
 env = { DB_HOST = "db", DB_NAME = "botdb", DB_USER = "bot", DB_PASSWORD = "botpass", REDIS_HOST = "redis", REDIS_PORT = "6379", BOT_TOKEN = "your_token_here" }
