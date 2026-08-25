@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "description": "dck blueprint registry — ready-to-deploy container templates",
-  "base_url": "https://raw.githubusercontent.com/animesao/dck-blueprints/main",
+  "description": "cardinal blueprint registry — ready-to-deploy container templates",
+  "base_url": "https://raw.githubusercontent.com/cardinal-organization/cardinal-blueprints/main",
   "blueprints": {
     "adguard-home": {
       "name": "adguard-home",
@@ -92,7 +92,7 @@
       "category": "databases",
       "description": "MySQL 8 with persistent storage",
       "image": "mysql:8",
-      "file": "mysql.template.json"
+      "file": "mysql-8.template.json"
     },
     "nextcloud": {
       "name": "nextcloud",

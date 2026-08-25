@@ -1,6 +1,6 @@
 # ─────────────────────────────────────────────
-#  dck full reference — all possible options
-#  Use: dck up -f full-reference.toml
+#  cardinal full reference — all possible options
+#  Use: cardinal up -f full-reference.toml
 # ─────────────────────────────────────────────
 
 # ── 1. Database + App (with depends_on) ──────
@@ -69,7 +69,7 @@ image = "itzg/minecraft-server:latest"
 restart = "always"
 ports = ["25565:25565"]
 volumes = ["mc_world:/data"]
-env = { EULA = "TRUE", DIFFICULTY = "hard", GAMEMODE = "survival", MAX_PLAYERS = "20", MOTD = "§adck Minecraft", VERSION = "1.20.4", MEMORY = "2G" }
+env = { EULA = "TRUE", DIFFICULTY = "hard", GAMEMODE = "survival", MAX_PLAYERS = "20", MOTD = "§acardinal Minecraft", VERSION = "1.20.4", MEMORY = "2G" }
 memory = "4g"
 cpus = 2.0
 

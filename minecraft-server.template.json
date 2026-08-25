@@ -5,7 +5,7 @@
   "image": "itzg/minecraft-server",
   "tag": "latest",
   "command": "",
-  "env": "[{\"key\":\"EULA\",\"value\":\"TRUE\"},{\"key\":\"VERSION\",\"value\":\"LATEST\"},{\"key\":\"DIFFICULTY\",\"value\":\"normal\"},{\"key\":\"MODE\",\"value\":\"survival\"},{\"key\":\"MAX_PLAYERS\",\"value\":\"10\"},{\"key\":\"MOTD\",\"value\":\"Welcome to dck Minecraft!\"}]",
+  "env": "[{\"key\": \"EULA\", \"value\": \"TRUE\"}, {\"key\": \"VERSION\", \"value\": \"LATEST\"}, {\"key\": \"DIFFICULTY\", \"value\": \"normal\"}, {\"key\": \"MODE\", \"value\": \"survival\"}, {\"key\": \"MAX_PLAYERS\", \"value\": \"10\"}, {\"key\": \"MOTD\", \"value\": \"Welcome to cardinal Minecraft!\"}]",
   "ports": "25565:25565/tcp,25565:25565/udp",
   "volumes": "minecraft_data:/data",
   "memory": "2g",
