@@ -1,0 +1,13 @@
+{
+  "name": "gitea",
+  "category": "web",
+  "description": "Gitea — lightweight self-hosted Git service (SQLite by default)",
+  "image": "gitea/gitea",
+  "tag": "1.22",
+  "env": "[{\"key\":\"GITEA__server__DOMAIN\",\"value\":\"localhost\"},{\"key\":\"GITEA__server__ROOT_URL\",\"value\":\"http://localhost:3003/\"},{\"key\":\"GITEA__server__SSH_PORT\",\"value\":\"2222\"},{\"key\":\"GITEA__service__DISABLE_REGISTRATION\",\"value\":\"true\"},{\"key\":\"USER_UID\",\"value\":\"1000\"},{\"key\":\"USER_GID\",\"value\":\"1000\"}]",
+  "ports": "3003:3000/tcp,2222:22/tcp",
+  "volumes": "gitea_data:/data",
+  "memory": "512m",
+  "cpus": "1.0",
+  "restart": "always"
+}

@@ -1,14 +1,13 @@
 {
   "name": "cs2-server",
   "category": "games",
-  "description": "Counter-Strike 2 dedicated server via SteamCMD",
-  "image": "cm2network/csgo",
+  "description": "Counter-Strike 2 dedicated server via SteamCMD (needs a Steam game server token)",
+  "image": "joedwards32/cs2",
   "tag": "latest",
-  "command": "",
-  "env": "[{\"key\": \"SRCDS_TOKEN\", \"value\": \"YOUR_TOKEN_HERE\"}, {\"key\": \"SRCDS_HOSTNAME\", \"value\": \"cardinal CS2 Server\"}, {\"key\": \"SRCDS_PORT\", \"value\": \"27015\"}, {\"key\": \"SRCDS_MAPGROUP\", \"value\": \"mg_active\"}, {\"key\": \"SRCDS_MAP\", \"value\": \"de_dust2\"}, {\"key\": \"SRCDS_MAXPLAYERS\", \"value\": \"16\"}]",
-  "ports": "27015:27015/tcp,27015:27015/udp",
+  "env": "[{\"key\":\"SRCDS_TOKEN\",\"value\":\"\"},{\"key\":\"CS2_SERVERNAME\",\"value\":\"cardinal CS2 Server\"},{\"key\":\"CS2_PORT\",\"value\":\"27015\"},{\"key\":\"CS2_RCONPW\",\"value\":\"\"},{\"key\":\"CS2_PW\",\"value\":\"\"},{\"key\":\"CS2_MAXPLAYERS\",\"value\":\"16\"},{\"key\":\"CS2_GAMETYPE\",\"value\":\"0\"},{\"key\":\"CS2_GAMEMODE\",\"value\":\"1\"},{\"key\":\"CS2_MAPGROUP\",\"value\":\"mg_active\"},{\"key\":\"CS2_STARTMAP\",\"value\":\"de_dust2\"}]",
+  "ports": "27015:27015/tcp,27015:27015/udp,27020:27020/udp",
   "volumes": "cs2_data:/home/steam/cs2-dedicated",
-  "memory": "2g",
+  "memory": "4g",
   "cpus": "2.0",
   "restart": "always"
 }

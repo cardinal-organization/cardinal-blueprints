@@ -1,5 +1,13 @@
+# Redis + API + background worker
+#
+#   cardinal up -f examples/redis-queue-worker.toml
+#
+# ./examples/api/server.js and ./examples/worker/worker.py are placeholders that show the wiring.
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.redis]
-image = "redis:7-alpine"
+image = "redis:7.4-alpine"
 restart = "always"
 volumes = ["redis_data:/data"]
 command = "redis-server --appendonly yes"
@@ -7,17 +15,17 @@ command = "redis-server --appendonly yes"
 [container.api]
 image = "node:22-alpine"
 restart = "always"
-ports = ["3000:3000"]
-volumes = ["./api:/app"]
+ports = ["3004:3000"]
+volumes = ["./examples/api:/app"]
 workdir = "/app"
 command = "node server.js"
 depends_on = { redis = "service_started" }
 env = { REDIS_HOST = "redis", REDIS_PORT = "6379", PORT = "3000" }
 
 [container.worker]
-image = "python:3.11-slim"
+image = "python:3.12-slim"
 restart = "always"
-volumes = ["./worker:/app"]
+volumes = ["./examples/worker:/app"]
 workdir = "/app"
 command = "python worker.py"
 depends_on = { redis = "service_started" }

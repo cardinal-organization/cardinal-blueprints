@@ -1,0 +1,21 @@
+# File-provider routing for examples/traefik-whoami.toml.
+# The Docker provider is not used: cardinal does not run a Docker daemon, so
+# mounting /var/run/docker.sock would give Traefik nothing to discover.
+http:
+  routers:
+    whoami1:
+      rule: "Host(`whoami1.localhost`)"
+      service: whoami1
+    whoami2:
+      rule: "Host(`whoami2.localhost`)"
+      service: whoami2
+
+  services:
+    whoami1:
+      loadBalancer:
+        servers:
+          - url: "http://whoami1:80"
+    whoami2:
+      loadBalancer:
+        servers:
+          - url: "http://whoami2:80"

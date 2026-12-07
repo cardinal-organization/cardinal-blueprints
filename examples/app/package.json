@@ -1,0 +1,10 @@
+{
+  "name": "cardinal-example-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny dependency-free Node.js app used by the cardinal blueprint examples",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

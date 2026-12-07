@@ -1,16 +1,26 @@
+# Node.js app + PostgreSQL 16
+#
+#   cp examples/.env.example examples/.env   # fill in POSTGRES_PASSWORD
+#   cardinal up -f examples/node-postgres-app.toml
+#
+# ./examples/app is the tiny dependency-free server shipped with this repository.
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.db]
 image = "postgres:16-alpine"
 restart = "always"
 volumes = ["pg_data:/var/lib/postgresql/data"]
-env = { POSTGRES_DB = "myapp", POSTGRES_USER = "appuser", POSTGRES_PASSWORD = "apppass" }
+env = { POSTGRES_DB = "myapp", POSTGRES_USER = "appuser", POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}" }
 healthcheck = { cmd = "pg_isready -U appuser", interval = 10, retries = 5, timeout = 5 }
 
 [container.app]
 image = "node:22-alpine"
 restart = "always"
 ports = ["3000:3000"]
-volumes = ["./app:/app"]
+volumes = ["./examples/app:/app"]
 workdir = "/app"
-command = "npm start"
+command = "node index.js"
 depends_on = { db = "service_healthy" }
-env = { DB_HOST = "db", DB_PORT = "5432", DB_NAME = "myapp", DB_USER = "appuser", DB_PASSWORD = "apppass", NODE_ENV = "production" }
+env = { DB_HOST = "db", DB_PORT = "5432", DB_NAME = "myapp", DB_USER = "appuser", DB_PASSWORD = "${POSTGRES_PASSWORD}", NODE_ENV = "production", PORT = "3000" }
+healthcheck = { cmd = "node -e fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))", interval = 30, retries = 3, timeout = 10 }

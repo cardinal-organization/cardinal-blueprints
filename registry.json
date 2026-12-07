@@ -7,63 +7,70 @@
       "name": "adguard-home",
       "category": "network",
       "description": "AdGuard Home — network-wide DNS filtering for ads and trackers",
-      "image": "adguard/adguardhome:latest",
+      "image": "adguard/adguardhome:v0.107.54",
       "file": "adguard-home.template.json"
     },
     "caddy": {
       "name": "caddy",
       "category": "web",
-      "description": "Caddy web server with auto-HTTPS",
-      "image": "caddy:alpine",
+      "description": "Caddy web server with automatic HTTPS, custom config and static files",
+      "image": "caddy:2-alpine",
       "file": "caddy.template.json"
     },
     "clickhouse": {
       "name": "clickhouse",
       "category": "databases",
       "description": "ClickHouse — column-oriented analytics database",
-      "image": "clickhouse/clickhouse-server:latest",
+      "image": "clickhouse/clickhouse-server:24.8",
       "file": "clickhouse.template.json"
     },
     "couchdb": {
       "name": "couchdb",
       "category": "databases",
       "description": "CouchDB 3 with persistent JSON document storage",
-      "image": "couchdb:3",
+      "image": "couchdb:3.3",
       "file": "couchdb.template.json"
     },
     "cs2-server": {
       "name": "cs2-server",
       "category": "games",
-      "description": "Counter-Strike 2 dedicated server via SteamCMD",
-      "image": "cm2network/csgo:latest",
+      "description": "Counter-Strike 2 dedicated server via SteamCMD (needs a Steam game server token)",
+      "image": "joedwards32/cs2:latest",
       "file": "cs2-server.template.json"
     },
     "filebrowser": {
       "name": "filebrowser",
       "category": "web",
-      "description": "FileBrowser — web-based file manager with authentication",
-      "image": "filebrowser/filebrowser:latest",
+      "description": "FileBrowser — web-based file manager with authentication (default admin/admin, change it)",
+      "image": "filebrowser/filebrowser:v2.31.2",
       "file": "filebrowser.template.json"
     },
     "ghost": {
       "name": "ghost",
       "category": "web",
       "description": "Ghost blogging platform with persistent content",
-      "image": "ghost:latest",
+      "image": "ghost:5-alpine",
       "file": "ghost.template.json"
+    },
+    "gitea": {
+      "name": "gitea",
+      "category": "web",
+      "description": "Gitea — lightweight self-hosted Git service (SQLite by default)",
+      "image": "gitea/gitea:1.22",
+      "file": "gitea.template.json"
     },
     "grafana": {
       "name": "grafana",
       "category": "monitoring",
       "description": "Grafana — dashboards and observability platform",
-      "image": "grafana/grafana:latest",
+      "image": "grafana/grafana:11.2",
       "file": "grafana.template.json"
     },
     "jellyfin": {
       "name": "jellyfin",
       "category": "media",
       "description": "Jellyfin — free and open-source media streaming server",
-      "image": "jellyfin/jellyfin:latest",
+      "image": "jellyfin/jellyfin:10.10",
       "file": "jellyfin.template.json"
     },
     "mariadb-11": {
@@ -76,8 +83,8 @@
     "minecraft-server": {
       "name": "minecraft-server",
       "category": "games",
-      "description": "Minecraft Java Edition server with persistent world",
-      "image": "itzg/minecraft-server:latest",
+      "description": "Minecraft Java Edition server (Paper) with persistent world",
+      "image": "itzg/minecraft-server:java21",
       "file": "minecraft-server.template.json"
     },
     "mongodb-7": {
@@ -91,29 +98,36 @@
       "name": "mysql-8",
       "category": "databases",
       "description": "MySQL 8 with persistent storage",
-      "image": "mysql:8",
+      "image": "mysql:8.4",
       "file": "mysql-8.template.json"
     },
     "nextcloud": {
       "name": "nextcloud",
       "category": "storage",
-      "description": "Nextcloud — self-hosted cloud storage and collaboration platform",
-      "image": "nextcloud:latest",
+      "description": "Nextcloud — self-hosted cloud storage (SQLite, or point it at the nextcloud-postgres stack)",
+      "image": "nextcloud:30-apache",
       "file": "nextcloud.template.json"
     },
     "nginx": {
       "name": "nginx",
       "category": "web",
-      "description": "Nginx web server with custom config and static files",
-      "image": "nginx:alpine",
+      "description": "Nginx web server serving static files from the nginx_html volume",
+      "image": "nginx:1.27-alpine",
       "file": "nginx.template.json"
     },
     "node-app": {
       "name": "node-app",
       "category": "web",
-      "description": "Node.js application with persistent code directory",
+      "description": "Node.js 22 placeholder HTTP server on the node_app volume — replace the command with your app",
       "image": "node:22-alpine",
       "file": "node-app.template.json"
+    },
+    "ntfy": {
+      "name": "ntfy",
+      "category": "messaging",
+      "description": "Ntfy — self-hosted push notifications over HTTP/WebSocket (no account needed)",
+      "image": "binwiederhier/ntfy:v2.11",
+      "file": "ntfy.template.json"
     },
     "palworld-server": {
       "name": "palworld-server",
@@ -126,14 +140,21 @@
       "name": "postgres-16",
       "category": "databases",
       "description": "PostgreSQL 16 with persistent storage",
-      "image": "postgres:16",
+      "image": "postgres:16-alpine",
       "file": "postgres-16.template.json"
+    },
+    "prometheus": {
+      "name": "prometheus",
+      "category": "monitoring",
+      "description": "Prometheus — metrics collection and PromQL (edit the scrape config in the prometheus_data volume)",
+      "image": "prom/prometheus:v2.54",
+      "file": "prometheus.template.json"
     },
     "redis-7": {
       "name": "redis-7",
       "category": "databases",
-      "description": "Redis 7 in-memory cache with persistence",
-      "image": "redis:7-alpine",
+      "description": "Redis 7 cache with AOF persistence and protected mode",
+      "image": "redis:7.4-alpine",
       "file": "redis-7.template.json"
     },
     "rust-server": {
@@ -146,7 +167,7 @@
     "satisfactory-server": {
       "name": "satisfactory-server",
       "category": "games",
-      "description": "Satisfactory dedicated server with persistent save files",
+      "description": "Satisfactory dedicated server with persistent save files (needs 15+ GB RAM)",
       "image": "wolveix/satisfactory-server:latest",
       "file": "satisfactory-server.template.json"
     },
@@ -154,7 +175,7 @@
       "name": "teamspeak-3",
       "category": "voice",
       "description": "TeamSpeak 3 voice server with persistent data",
-      "image": "teamspeak:latest",
+      "image": "teamspeak:3.13.7",
       "file": "teamspeak-3.template.json"
     },
     "terraria-server": {
@@ -168,7 +189,7 @@
       "name": "uptime-kuma",
       "category": "monitoring",
       "description": "Uptime Kuma — self-hosted website monitoring tool",
-      "image": "louislam/uptime-kuma:latest",
+      "image": "louislam/uptime-kuma:1.23",
       "file": "uptime-kuma.template.json"
     },
     "valheim-server": {
@@ -178,18 +199,25 @@
       "image": "lloesche/valheim-server:latest",
       "file": "valheim-server.template.json"
     },
+    "vaultwarden": {
+      "name": "vaultwarden",
+      "category": "storage",
+      "description": "Vaultwarden — Bitwarden-compatible password manager (generate ADMIN_TOKEN before exposing it)",
+      "image": "vaultwarden/server:1.32",
+      "file": "vaultwarden.template.json"
+    },
     "wireguard": {
       "name": "wireguard",
       "category": "network",
-      "description": "WireGuard VPN server with web admin interface",
-      "image": "weejewel/wg-easy:latest",
+      "description": "WireGuard VPN with wg-easy web UI (admin account set up on first visit at :51821)",
+      "image": "ghcr.io/wg-easy/wg-easy:15",
       "file": "wireguard.template.json"
     },
     "wordpress": {
       "name": "wordpress",
       "category": "web",
-      "description": "WordPress with persistent content and plugin data",
-      "image": "wordpress:latest",
+      "description": "WordPress needs an existing MySQL/MariaDB — deploy examples/wordpress-mysql.toml, or point these variables at your database",
+      "image": "wordpress:6.7-apache",
       "file": "wordpress.template.json"
     }
   }

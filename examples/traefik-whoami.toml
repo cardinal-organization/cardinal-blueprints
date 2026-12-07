@@ -1,18 +1,28 @@
+# Traefik + two whoami backends, routed with Traefik's *file* provider.
+#
+#   cardinal up -f examples/traefik-whoami.toml
+#   curl -H 'Host: whoami1.localhost' http://localhost:8080/
+#
+# Why not the Docker provider? cardinal is daemonless: there is no Docker
+# socket to watch, so the file provider (./examples/traefik/dynamic.yml) is what makes
+# label-style routing work here.
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.traefik]
 image = "traefik:v3.1"
 restart = "always"
-ports = ["80:80", "8080:8080"]
-volumes = ["/var/run/docker.sock:/var/run/docker.sock:ro"]
-command = "--api.insecure=true --providers.docker=true --entrypoints.web.address=:80 --log.level=INFO"
+ports = ["8080:80", "8081:8080"]
+volumes = ["./examples/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro"]
+command = "--api.insecure=true --providers.file.filename=/etc/traefik/dynamic.yml --entrypoints.web.address=:80 --log.level=INFO"
+depends_on = { whoami1 = "service_started", whoami2 = "service_started" }
 
 [container.whoami1]
-image = "traefik/whoami:latest"
+image = "traefik/whoami:v1.10"
 restart = "always"
 env = { WHOAMI_NAME = "node1" }
-labels = { "traefik.enable" = "true", "traefik.http.routers.whoami1.rule" = "Host(`whoami.localhost`)" }
 
 [container.whoami2]
-image = "traefik/whoami:latest"
+image = "traefik/whoami:v1.10"
 restart = "always"
 env = { WHOAMI_NAME = "node2" }
-labels = { "traefik.enable" = "true", "traefik.http.routers.whoami2.rule" = "Host(`whoami.localhost`)" }

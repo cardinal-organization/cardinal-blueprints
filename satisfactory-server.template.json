@@ -1,14 +1,13 @@
 {
   "name": "satisfactory-server",
   "category": "games",
-  "description": "Satisfactory dedicated server with persistent save files",
+  "description": "Satisfactory dedicated server with persistent save files (needs 15+ GB RAM)",
   "image": "wolveix/satisfactory-server",
   "tag": "latest",
-  "command": "",
-  "env": "[{\"key\":\"MAXPLAYERS\",\"value\":\"4\"},{\"key\":\"TIMEOUT\",\"value\":\"600\"},{\"key\":\"SKIPUPDATE\",\"value\":\"false\"}]",
+  "env": "[{\"key\":\"MAXPLAYERS\",\"value\":\"4\"},{\"key\":\"TIMEOUT\",\"value\":\"600\"},{\"key\":\"SKIPUPDATE\",\"value\":\"false\"},{\"key\":\"PGID\",\"value\":\"1000\"},{\"key\":\"PUID\",\"value\":\"1000\"}]",
   "ports": "7777:7777/udp,15000:15000/udp",
   "volumes": "satisfactory_data:/config",
-  "memory": "4g",
-  "cpus": "2.0",
+  "memory": "8g",
+  "cpus": "4.0",
   "restart": "always"
 }

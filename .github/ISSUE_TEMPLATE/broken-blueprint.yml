@@ -1,0 +1,36 @@
+name: Broken blueprint
+description: A template fails to install or the container does not behave as documented
+labels: ["bug"]
+body:
+  - type: input
+    id: blueprint
+    attributes:
+      label: Blueprint name
+      placeholder: postgres-16
+    validations:
+      required: true
+  - type: input
+    id: cardinal
+    attributes:
+      label: cardinal version
+      description: Output of `cardinal version`
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: cardinal blueprint install postgres-16 -y
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output / error
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
