@@ -1,0 +1,13 @@
+{
+  "name": "vaultwarden",
+  "category": "storage",
+  "description": "Vaultwarden — Bitwarden-compatible password manager (generate ADMIN_TOKEN before exposing it)",
+  "image": "vaultwarden/server",
+  "tag": "1.32",
+  "env": "[{\"key\":\"DOMAIN\",\"value\":\"http://localhost:8083\"},{\"key\":\"SIGNUPS_ALLOWED\",\"value\":\"false\"},{\"key\":\"ADMIN_TOKEN\",\"value\":\"\"}]",
+  "ports": "8083:80/tcp",
+  "volumes": "vaultwarden_data:/data",
+  "memory": "256m",
+  "cpus": "0.5",
+  "restart": "always"
+}

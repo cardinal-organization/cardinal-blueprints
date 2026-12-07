@@ -1,20 +1,27 @@
+# Python bot + PostgreSQL + Redis
+#
+#   cp examples/.env.example examples/.env   # fill in POSTGRES_PASSWORD and BOT_TOKEN
+#   cardinal up -f examples/python-bot-postgres.toml
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.db]
 image = "postgres:16-alpine"
 restart = "always"
 volumes = ["pg_data:/var/lib/postgresql/data"]
-env = { POSTGRES_DB = "botdb", POSTGRES_USER = "bot", POSTGRES_PASSWORD = "botpass" }
+env = { POSTGRES_DB = "botdb", POSTGRES_USER = "bot", POSTGRES_PASSWORD = "${POSTGRES_PASSWORD}" }
 
 [container.redis]
-image = "redis:7-alpine"
+image = "redis:7.4-alpine"
 restart = "always"
 volumes = ["redis_data:/data"]
 command = "redis-server --appendonly yes"
 
 [container.bot]
-image = "python:3.11-slim"
+image = "python:3.12-slim"
 restart = "always"
-volumes = ["./bot:/app"]
+volumes = ["./examples/bot:/app"]
 workdir = "/app"
 command = "python main.py"
 depends_on = { db = "service_started", redis = "service_started" }
-env = { DB_HOST = "db", DB_NAME = "botdb", DB_USER = "bot", DB_PASSWORD = "botpass", REDIS_HOST = "redis", REDIS_PORT = "6379", BOT_TOKEN = "your_token_here" }
+env = { DB_HOST = "db", DB_NAME = "botdb", DB_USER = "bot", DB_PASSWORD = "${POSTGRES_PASSWORD}", REDIS_HOST = "redis", REDIS_PORT = "6379", BOT_TOKEN = "${BOT_TOKEN}" }

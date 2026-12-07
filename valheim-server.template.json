@@ -4,10 +4,9 @@
   "description": "Valheim dedicated server with persistent world",
   "image": "lloesche/valheim-server",
   "tag": "latest",
-  "command": "",
-  "env": "[{\"key\": \"SERVER_NAME\", \"value\": \"cardinal Valheim\"}, {\"key\": \"WORLD_NAME\", \"value\": \"Dedicated\"}, {\"key\": \"SERVER_PASS\", \"value\": \"secret123\"}]",
+  "env": "[{\"key\":\"SERVER_NAME\",\"value\":\"cardinal Valheim\"},{\"key\":\"WORLD_NAME\",\"value\":\"Dedicated\"},{\"key\":\"SERVER_PASS\",\"value\":\"\"},{\"key\":\"SERVER_PORT\",\"value\":\"2456\"},{\"key\":\"SERVER_PUBLIC\",\"value\":\"true\"}]",
   "ports": "2456:2456/udp,2457:2457/udp,2458:2458/udp",
-  "volumes": "valheim_data:/home/steam/.config/unity3d/IronGate/Valheim",
+  "volumes": "valheim_data:/config",
   "memory": "2g",
   "cpus": "2.0",
   "restart": "always"

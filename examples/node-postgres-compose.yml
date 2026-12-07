@@ -1,5 +1,5 @@
-version: "3.8"
-
+# Compose-compatible variant of node-postgres-app.toml.
+#   cp examples/.env.example examples/.env && cardinal up -f examples/node-postgres-compose.yml
 services:
   db:
     image: postgres:16-alpine
@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: myapp
       POSTGRES_USER: appuser
-      POSTGRES_PASSWORD: apppass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in examples/.env}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U appuser"]
       interval: 5s
@@ -22,9 +22,9 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./app:/app
+      - ./examples/app:/app
     working_dir: /app
-    command: npm start
+    command: node index.js
     depends_on:
       db:
         condition: service_healthy
@@ -33,8 +33,9 @@ services:
       DB_PORT: 5432
       DB_NAME: myapp
       DB_USER: appuser
-      DB_PASSWORD: apppass
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
       NODE_ENV: production
+      PORT: 3000
 
 volumes:
   pg_data:

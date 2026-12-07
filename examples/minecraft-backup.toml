@@ -1,12 +1,22 @@
+# Minecraft + hourly world backups
+#
+#   cardinal up -f examples/minecraft-backup.toml
+#
+# Backups land in ./examples/backups/<timestamp>/ on the host.
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.minecraft]
-image = "itzg/minecraft-server:latest"
+image = "itzg/minecraft-server:java21"
 restart = "always"
 ports = ["25565:25565"]
 volumes = ["mc_world:/data"]
-env = { EULA = "TRUE", DIFFICULTY = "normal", GAMEMODE = "survival", MAX_PLAYERS = "10", MOTD = "Docker Minecraft Server", VERSION = "1.20.4" }
+env = { EULA = "TRUE", TYPE = "PAPER", DIFFICULTY = "normal", MODE = "survival", MAX_PLAYERS = "10", MOTD = "cardinal Minecraft", MEMORY = "2G" }
+memory = "4g"
 
 [container.backup]
-image = "alpine:latest"
-restart = "no"
-volumes = ["mc_world:/world:ro", "./backups:/backups"]
-command = "sh -c 'apk add --no-cache rsync && while true; do rsync -a /world/ /backups/$(date +%Y%m%d-%H%M)/ && echo backed up; sleep 3600; done'"
+image = "alpine:3.20"
+restart = "unless-stopped"
+volumes = ["mc_world:/world:ro", "./examples/backups:/backups"]
+command = "sh -c 'apk add --no-cache rsync >/dev/null && while true; do ts=$(date +%Y%m%d-%H%M); rsync -a --delete /world/ /backups/$ts/ && echo backed up to $ts; sleep 3600; done'"
+depends_on = { minecraft = "service_started" }

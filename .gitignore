@@ -1,0 +1,17 @@
+# Local environment for stack examples — never commit credentials.
+.env
+examples/.env
+*.env.local
+
+# Secrets used by full-reference.toml
+examples/secrets/*.txt
+!examples/secrets/*.txt.example
+
+# Generated ephemeral state
+*.state
+cardinal.toml.state
+
+# Editor / OS noise
+.DS_Store
+*.swp
+__pycache__/

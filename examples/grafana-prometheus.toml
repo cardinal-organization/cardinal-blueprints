@@ -1,13 +1,21 @@
+# Prometheus + Grafana
+#
+#   cp examples/.env.example examples/.env   # fill in GRAFANA_ADMIN_PASSWORD
+#   cardinal up -f examples/grafana-prometheus.toml
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.prometheus]
-image = "prom/prometheus:latest"
+image = "prom/prometheus:v2.54.1"
 restart = "always"
 ports = ["9090:9090"]
-volumes = ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prom_data:/prometheus"]
+volumes = ["./examples/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prom_data:/prometheus"]
 command = "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
 
 [container.grafana]
-image = "grafana/grafana:latest"
+image = "grafana/grafana:11.2.0"
 restart = "always"
 ports = ["3000:3000"]
 volumes = ["grafana_data:/var/lib/grafana"]
-env = { GF_SECURITY_ADMIN_USER = "admin", GF_SECURITY_ADMIN_PASSWORD = "admin123", GF_INSTALL_PLUGINS = "grafana-clock-panel" }
+depends_on = { prometheus = "service_started" }
+env = { GF_SECURITY_ADMIN_USER = "admin", GF_SECURITY_ADMIN_PASSWORD = "${GRAFANA_ADMIN_PASSWORD}", GF_USERS_ALLOW_SIGN_UP = "false" }

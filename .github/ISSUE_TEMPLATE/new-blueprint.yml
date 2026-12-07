@@ -1,0 +1,29 @@
+name: New blueprint request
+description: Suggest a service worth a ready-to-deploy template
+labels: ["enhancement"]
+body:
+  - type: input
+    id: service
+    attributes:
+      label: Service
+      placeholder: Immich
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Official image
+      description: Registry + repository, Docker Hub / ghcr.io / quay.io / gcr.io only
+      placeholder: ghcr.io/immich-app/immich-server
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is worth adding
+      description: One or two sentences — what does it give a cardinal user?
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Single container? Needs a database? Special capabilities? Ports?

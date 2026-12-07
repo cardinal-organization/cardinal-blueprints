@@ -1,0 +1,14 @@
+{
+  "name": "prometheus",
+  "category": "monitoring",
+  "description": "Prometheus — metrics collection and PromQL (edit the scrape config in the prometheus_data volume)",
+  "image": "prom/prometheus",
+  "tag": "v2.54",
+  "command": "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=15d",
+  "env": "[]",
+  "ports": "9090:9090/tcp",
+  "volumes": "prometheus_data:/prometheus",
+  "memory": "512m",
+  "cpus": "1.0",
+  "restart": "always"
+}

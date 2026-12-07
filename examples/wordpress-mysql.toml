@@ -1,14 +1,21 @@
+# WordPress + MySQL 8
+#
+#   cp examples/.env.example examples/.env   # fill in the passwords
+#   cardinal up -f examples/wordpress-mysql.toml
+#
+# ${VAR} is taken from ./examples/.env or the shell (see internal/config).
+
 [container.db]
-image = "mysql:8"
+image = "mysql:8.4"
 restart = "always"
-ports = ["3306:3306"]
 volumes = ["mysql_data:/var/lib/mysql"]
-env = { MYSQL_ROOT_PASSWORD = "root123", MYSQL_DATABASE = "wordpress", MYSQL_USER = "wpuser", MYSQL_PASSWORD = "wppass" }
+env = { MYSQL_DATABASE = "wordpress", MYSQL_USER = "wpuser", MYSQL_PASSWORD = "${MYSQL_PASSWORD}", MYSQL_ROOT_PASSWORD = "${MYSQL_ROOT_PASSWORD}" }
+healthcheck = { cmd = "mysqladmin ping -h 127.0.0.1 -u root -p${MYSQL_ROOT_PASSWORD}", interval = 10, retries = 10, timeout = 5 }
 
 [container.wordpress]
-image = "wordpress:latest"
+image = "wordpress:6.7-apache"
 restart = "always"
 ports = ["8080:80"]
 volumes = ["wp_data:/var/www/html"]
-depends_on = { db = "service_started" }
-env = { WORDPRESS_DB_HOST = "db:3306", WORDPRESS_DB_USER = "wpuser", WORDPRESS_DB_PASSWORD = "wppass", WORDPRESS_DB_NAME = "wordpress", WORDPRESS_TABLE_PREFIX = "wp_" }
+depends_on = { db = "service_healthy" }
+env = { WORDPRESS_DB_HOST = "db:3306", WORDPRESS_DB_USER = "wpuser", WORDPRESS_DB_PASSWORD = "${MYSQL_PASSWORD}", WORDPRESS_DB_NAME = "wordpress", WORDPRESS_TABLE_PREFIX = "wp_" }

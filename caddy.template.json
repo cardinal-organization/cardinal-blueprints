@@ -1,10 +1,9 @@
 {
   "name": "caddy",
   "category": "web",
-  "description": "Caddy web server with auto-HTTPS, custom config and static files",
+  "description": "Caddy web server with automatic HTTPS, custom config and static files",
   "image": "caddy",
-  "tag": "alpine",
-  "command": "",
+  "tag": "2-alpine",
   "env": "[{\"key\":\"CADDY_PORT\",\"value\":\"80\"}]",
   "ports": "80:80/tcp,443:443/tcp",
   "volumes": "caddy_data:/data,caddy_config:/config,caddy_site:/srv",

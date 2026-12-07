@@ -1,26 +1,24 @@
-version: "3.8"
-
+# Compose-compatible variant of wordpress-mysql.toml.
+#   cp examples/.env.example examples/.env && cardinal up -f examples/wordpress-mysql-compose.yml
 services:
   db:
-    image: mysql:8
+    image: mysql:8.4
     restart: always
-    ports:
-      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root123
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wpuser
-      MYSQL_PASSWORD: wppass
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in examples/.env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in examples/.env}
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   wordpress:
-    image: wordpress:latest
+    image: wordpress:6.7-apache
     restart: always
     ports:
       - "8080:80"
@@ -32,7 +30,7 @@ services:
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: wpuser
-      WORDPRESS_DB_PASSWORD: wppass
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
       WORDPRESS_DB_NAME: wordpress
 
 volumes:

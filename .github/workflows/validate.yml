@@ -1,0 +1,94 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    name: registry + templates + examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional YAML parser
+        run: pip install --disable-pip-version-check pyyaml
+
+      - name: Validate templates, registry and example stacks
+        run: python3 scripts/validate.py
+
+      - name: Registry and README are up to date
+        run: python3 scripts/build_registry.py --check
+
+      - name: Generated files only changed through the generator
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git status --porcelain)
+          if [ -n "$changed" ]; then
+            echo "::error::generated files are out of date — run python3 scripts/build_registry.py and commit the result"
+            echo "$changed"
+            exit 1
+          fi
+
+  secrets:
+    name: no committed credentials
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Reject well-known default passwords and .env files
+        run: |
+          set -euo pipefail
+          fail=0
+          # Tracked .env files (examples/.env.example is allowed).
+          if git ls-files | grep -E '(^|/)\.env$|(^|/)\.env\.(local|production)$'; then
+            echo "::error::committed .env file — secrets belong in examples/.env (git-ignored)"
+            fail=1
+          fi
+          # Default credentials that ship working access to a service.
+          if grep -rInE '"(root123|admin123|pass456|cache123|cloud123|wp_pass123|vpn_admin123|rcon123|secret123)"' \
+               --include='*.template.json' --include='*.toml' --include='*.yml' .; then
+            echo "::error::well-known default password found — leave the value empty so the installer prompts"
+            fail=1
+          fi
+          exit "$fail"
+
+  links:
+    name: README links resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every relative link in README.md exists
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          text = (root / "README.md").read_text(encoding="utf-8")
+          missing = []
+          for target in re.findall(r"\]\((?!https?:|#|mailto:)([^)#]+)", text):
+              if not (root / target).exists():
+                  missing.append(target)
+          if missing:
+              for m in sorted(set(missing)):
+                  print(f"::error::README links to missing file: {m}")
+              sys.exit(1)
+          print("all relative README links resolve")
+          PY

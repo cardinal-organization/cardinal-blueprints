@@ -1,19 +1,28 @@
+# Classic LEMP stack: Nginx + PHP-FPM + MariaDB
+#
+#   cp examples/.env.example examples/.env   # fill in MARIADB_* passwords
+#   cardinal up -f examples/lemp-stack.toml
+# Run from the repository root — bind-mount sources are resolved against
+# the current working directory, so they start with ./examples/.
+
 [container.db]
 image = "mariadb:11"
 restart = "always"
 volumes = ["mariadb_data:/var/lib/mysql"]
-env = { MYSQL_ROOT_PASSWORD = "rootpass", MYSQL_DATABASE = "site", MYSQL_USER = "siteuser", MYSQL_PASSWORD = "sitepass" }
+env = { MARIADB_DATABASE = "site", MARIADB_USER = "siteuser", MARIADB_PASSWORD = "${MARIADB_PASSWORD}", MARIADB_ROOT_PASSWORD = "${MARIADB_ROOT_PASSWORD}" }
+healthcheck = { cmd = "healthcheck.sh --connect --innodb_initialized", interval = 10, retries = 10, timeout = 5 }
 
 [container.php]
-image = "php:8.2-fpm-alpine"
+image = "php:8.3-fpm-alpine"
 restart = "always"
-volumes = ["./site:/var/www/html"]
+volumes = ["./examples/site:/var/www/html"]
 workdir = "/var/www/html"
-depends_on = { db = "service_started" }
+depends_on = { db = "service_healthy" }
+env = { DB_HOST = "db", DB_NAME = "site", DB_USER = "siteuser", DB_PASSWORD = "${MARIADB_PASSWORD}" }
 
 [container.nginx]
-image = "nginx:alpine"
+image = "nginx:1.27-alpine"
 restart = "always"
-ports = ["8080:80"]
-volumes = ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro", "./site:/var/www/html"]
+ports = ["8081:80"]
+volumes = ["./examples/nginx-lemp.conf:/etc/nginx/conf.d/default.conf:ro", "./examples/site:/var/www/html:ro"]
 depends_on = { php = "service_started" }

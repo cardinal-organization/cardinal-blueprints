@@ -1,0 +1,14 @@
+{
+  "name": "ntfy",
+  "category": "messaging",
+  "description": "Ntfy — self-hosted push notifications over HTTP/WebSocket (no account needed)",
+  "image": "binwiederhier/ntfy",
+  "tag": "v2.11",
+  "command": "serve",
+  "env": "[{\"key\":\"TZ\",\"value\":\"UTC\"},{\"key\":\"NTFY_BASE_URL\",\"value\":\"http://localhost:8084\"}]",
+  "ports": "8084:80/tcp",
+  "volumes": "ntfy_cache:/var/cache/ntfy",
+  "memory": "128m",
+  "cpus": "0.5",
+  "restart": "always"
+}
